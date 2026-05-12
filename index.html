@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyday Home Living</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f5f0eb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+  .banner { width: 100%; display: block; }
+  .banner img { width: 100%; display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+  }
+  .card .info {
+    padding: 8px 8px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .card .name {
+    font-size: 12px;
+    color: #222;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card .price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e8453c;
+    margin-top: auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <img src="https://growth-img.xhscdn.com/ditto/104100n0320148t0j2s05m39q8qb39cbq8avdvvglcevhq?nativeImg=true&imageView2/2/w/1125/q/65" alt="Everyday Home Living" />
+</div>
+
+<div class="grid" id="products"></div>
+
+<script>
+const products = [
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31v2f2kl3ia069v9h7tqg0000000000h4pjdmo?imageView2/1/w/620/h/827/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Candle & Rotating Holder Set", rmb: 99 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao3171jp1qi3q76d5s5k3hg0000000000e5po864?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Peony Ceramic Flower & Vase Set", rmb: 299 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031paa0l2qi6005nfv9je08nhc3df63c8?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Gold Osmanthus Hand-painted Ceramic Vase", rmb: 278 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31umvt60aii06e6slb5700000000000ebcg3b4?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Starflower Woven Storage Basket", rmb: 299 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g0o031t81fvr8la005n2uctukefjij11q8bg?itemId=6949140de40d4300013e1429&imageView2/1/w/320/h/320/q/90.jpeg&nativeImg=true", name: "Cream Style Decorative Wall Clock", rmb: 158 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104103ng31ujcsnboiq7mif9740ali000000000eqo1lr8?imageView2/1/w/620/h/824/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Lily of the Valley Embossed Vase", rmb: 138 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3ng31umpv8k22s705oa2nvsgks3erh9a6lg?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Steampunk Knight Table Lamp", rmb: 845 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031vivpglijm005pcfp5loght6goteug0?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Brass Leaf Glass Water Pitcher", rmb: 298 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31r85jtmqn0eg5p27f6ql1lgvbip39oo?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Little Prince Double-Layer Jewelry Box", rmb: 588 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao319nqdbrb7a06c3goivh0000000000090o0q12?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Ocean Wave Hand-painted Art Frame", rmb: 358 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31tqlp6gtnq06im3d3sd9i000000000fmo37oo?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Ceramic Pony Art Figurine", rmb: 69 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31o657415kq0g5q4sbuamcej8999982g?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Christmas Tree Storage Display Stand", rmb: 466 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031unu01taj4005q0gj5vji6744veohig?imageView2/1/w/620/h/827/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "World History 5000-Year Timeline Map", rmb: 38 },
+  { src: "https://mall-i1.xhscdn.com/material_space/9064692c-38cd-4758-8289-f6af1b589852?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Chinese Weapon Style Folding Fan", rmb: 149 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31lmi8avv5o4mgsgd082f0000000000ne2jiic?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "White Quartzite Guanyin Figurine", rmb: 196 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031s48da485c005q4sbuamcej8i4qg88g?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Mini Christmas Tree Jewelry Organizer", rmb: 283 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31tu7asbi1a1g5nvgbq6g8u7chu267p0?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "PINGU Ceramic Cooking Pot", rmb: 228 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0ao31u3madg4hm605n0nn011l6qchbt9en0?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "German Vintage Iron Wall Clock", rmb: 98 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031li7kcepkq005n8hr5j4j2thcievif0?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Orange & Banana Lucky Decor", rmb: 188 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31ricokej260g5ngnra3g8n5l0kfd8bg?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Honey Bee Glass Vase", rmb: 168 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g0o031734o59f0s005n7nsd45hnragmhfe2g?itemId=64d86e263031be0001ec099d&imageView2/1/w/320/h/427/q/90.jpeg&nativeImg=true", name: "Personalized Moon Phase Photo Frame", rmb: 99 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031ve1rnju4c705ndf2nqg85hcdhefvv8?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Chinese Zen Bonsai Tabletop Decor", rmb: 100 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031jv1n7mb2a005p4pgs9n50maeltfdsg?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Handmade Pottery Aroma Diffuser Stove", rmb: 73 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104103ng31rsn3klb2g9md576mnh00000000000hfae5cq?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Monstera Leaf Swinging Wall Clock", rmb: 129 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31vhgrirs480g5pcfp5loght63thcml8?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Gold Bamboo Ceramic Art Wall Painting", rmb: 599 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g0o030ruepbl62i005n7nsd45hnratprv9m0?itemId=65599bec1996a500018d3506&imageView2/1/w/320/h/427/q/90.jpeg&nativeImg=true", name: "Sunrise Mountain Night Light", rmb: 119 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31v8hptvfii36iseppkjvk0000000005t28mke?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Fish Pattern Ceramic Bluetooth Speaker", rmb: 299 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31v6727vv2i1mi7vc44alq000000000alebldc?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Magnetic Levitation Hot Air Balloon Night Light", rmb: 368 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031j8iaft02g005p09r9iaapc2cesh9a8?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Australian Aboriginal Bark Painting", rmb: 198 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031sv89q4slc005pnfo1ane9bi6bq7090?imageView2/1/w/620/h/823/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Moon Phase Bauhaus Steel Wall Clock", rmb: 221 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao3152njadbgs3m84a48n7vt78005ips0bhu9kuu?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Kite Light-Axis Designer Wall Clock", rmb: 245 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g0o031tmg0p3ons005p5a4v3amhh1fl7m260?itemId=69b5112d5e5f050001423220&imageView2/1/w/320/h/427/q/90.jpeg&nativeImg=true", name: "Rustic Ceramic Vase – Sea Salt Blue", rmb: 66 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31tl05lo7nseg5qbhr3sqr3hbf7hc96o?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Blue Floral Ceramic Speaker", rmb: 398 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104103ng31otdaidhhka6fjo38c2es000000000dbg919k?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Praying Hands Sandstone Candle Holder", rmb: 588 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031uklcljp1m0g5q88tqns60uqvci81ng?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Art Cat Scratching Board Wooden Frame", rmb: 318 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31ou9tpkj140g5q81d3hdueqh5r8iv5o?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Tibetan Bronze Wind Chime", rmb: 96 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031e6jrhrh16005nje2gl083djpd325ig?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Fish Tank Scented Candle", rmb: 58 },
+  { src: "https://mall-i1.xhscdn.com/material_space/51b1caa6-de5b-45a9-b21a-20f79c3d6f26?imageView2/1/w/620/h/825/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Vintage Brass Candlelight Table Lamp", rmb: 169 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31p8lta1126005n6k8e8lmce4vd9tdno?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Air Plant Magnetic Frame Decor Set", rmb: 85 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31rkt2al4i60g5n2hdlok5h70cfleej0?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Barbie Bear Tissue Box Holder", rmb: 299 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31q3mcjcc740g5n2hdlok5h707kq6i60?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Monet Floral Vintage Jewelry Box", rmb: 288 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g3no31pd1d9tmiaeg5op020posjcaur1ih7o?itemId=68b0167b8f531300018b4d73&imageView2/1/w/320/h/320/q/90.jpeg&nativeImg=true", name: "Lucky Cat Persimmon Chinese Figurine", rmb: 138 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031qi3p5pvgm0g5og788b41c0tb8r6ej0?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Gate Candle Holder & Aroma Gift Set", rmb: 284 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31ei57edg080g5nhetp509begmbrh6ng?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Stainless Steel Tissue Box", rmb: 160 },
+  { src: "https://mall-i1.xhscdn.com/material_space/9a3c0295-f9db-4c59-a621-57f9a3cbe36b?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Gold Leaf Magnolia Floral Wall Art", rmb: 599 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104103ng31u7et762ig86fksof02f000000000097l23rg?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Embroidered Lotus Plant Figurine", rmb: 198 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31tg9rk675m06it3vhcjvg0000000001oshhr0?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Zodiac Incense Bead Mold Set", rmb: 500 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o03116sgtmmmk00411ierttqscb2ir1g38?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Vintage Brass Bird Desk Clock", rmb: 299 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031m9d739p52005pp2tfp7duukmaufs28?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Traditional Herbal Lucky Gourd Pendant", rmb: 118 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31ibbj51ano0g4auk53agin50sj8acgg?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Dachshund Dog Bookend", rmb: 389 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031vmkuim7is005p27f6ql1lgvugo9cgg?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Doraemon Rotatable iPad Stand", rmb: 298 },
+  { src: "https://qimg.xiaohongshu.com/arkgoods/1040g0o031ksjiu8aig0047ot09m9ev4emospaj0?itemId=689466f6417c3f00011d5b38&imageView2/1/w/320/h/320/q/90.jpeg&nativeImg=true", name: "Magnetic Stainless Steel Tissue Box", rmb: 215 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g3no31vmi61rr480g5nhqujvg99mvcuv6jf0?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Mist Blue Bell Table Lamp", rmb: 399 },
+  { src: "https://mall-i1.xhscdn.com/material_space/1963c461-59a9-4b52-ba70-050e0bd7e265?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Decorative Home Art Figurine", rmb: 398 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/1040g0o031i7v0nto6k005pfg03n19hoh9mjq4n8?imageView2/1/w/620/h/620/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Horse Lucky Money Tabletop Figurine", rmb: 128 },
+  { src: "https://mall-i1.xhscdn.com/arkgoods/104100ao31v21kaa3jq4m74eektl44vg0079239275ehtg?imageView2/1/w/620/h/826/format/png/q/85&ap=3&sc=SHOP_FEED&nativeImg=true", name: "Vintage Ceramic Flower Pot with Stand", rmb: 198 }
+];
+
+function toUSD(rmb) {
+  return (rmb / 3).toFixed(2);
+}
+
+const grid = document.getElementById('products');
+products.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <img src="${p.src}" alt="${p.name}" loading="lazy" />
+    <div class="info">
+      <div class="name">${p.name}</div>
+      <div class="price">$${toUSD(p.rmb)}</div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>
